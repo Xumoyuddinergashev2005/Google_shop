@@ -1,6 +1,7 @@
 package org.example.google_shop.repository;
 
-import jakarta.validation.constraints.NotNull;
+
+import lombok.NonNull;
 import org.example.google_shop.entity.order.Order;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.data.jpa.repository.EntityGraph;
@@ -17,8 +18,15 @@ public interface OrderRepository extends JpaRepository<Order, Long> , JpaSpecifi
     Optional<Order> findByIdAndUser_Id(Long id, Long userId);
 
     @Override
-    @NotNull
+    @NonNull
     @EntityGraph(attributePaths = {"product","user"} )
-    List<Order> findAll(@NotNull Specification<Order> spec);
+    List<Order> findAll(@NonNull Specification<Order> spec);
+
+
+    @NonNull
+    @Override
+    @EntityGraph(attributePaths = {"user"})
+    Optional<Order> findById( Long id);
+
 
 }

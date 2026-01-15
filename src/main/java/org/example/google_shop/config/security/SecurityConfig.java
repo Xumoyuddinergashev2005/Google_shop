@@ -28,6 +28,7 @@ public class SecurityConfig {
             "/swagger-resources/**",
             "/api/auth/**",
             "/resource/view",
+            "/api/v1/payment/click/**"
     };
 
     @Bean

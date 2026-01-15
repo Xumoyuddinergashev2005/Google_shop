@@ -24,8 +24,10 @@ public class OrderSpecification {
 
                 String searchPattern = "%"+search.trim().toLowerCase()+ "%";
                 var searchPredicate = criteriaBuilder.or(
+                        criteriaBuilder.like(criteriaBuilder.lower(root.get("product").get("name")), searchPattern),
                         criteriaBuilder.like(criteriaBuilder.lower(root.get("user").get("phoneNumber")), searchPattern),
-                        criteriaBuilder.like(criteriaBuilder.lower(root.get("product").get("name")), searchPattern )
+                        criteriaBuilder.like(criteriaBuilder.lower(root.get("user").get("firstName")), searchPattern),
+                        criteriaBuilder.like(criteriaBuilder.lower(root.get("user").get("lastName")), searchPattern)
                 );
                 predicates = criteriaBuilder.and(predicates, searchPredicate);
 
